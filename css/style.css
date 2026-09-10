@@ -1487,3 +1487,80 @@ input:checked + .slider:before {
     font-size: 13px;
     color: var(--text-muted);
 }
+
+/* ==========================================================================
+   Mobile Export Image FAB & Preview Modal
+   ========================================================================== */
+.mobile-export-fab {
+    display: none;
+    position: fixed;
+    bottom: 146px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+    font-size: 22px;
+    z-index: 35;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.mobile-export-fab:active {
+    transform: scale(0.92);
+}
+
+@media (max-width: 900px) {
+    .mobile-export-fab {
+        display: flex;
+    }
+}
+
+.export-mobile-hint {
+    background: #EFF6FF;
+    color: #1E40AF;
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+    border: 1px solid #BFDBFE;
+    text-align: left;
+    line-height: 1.45;
+}
+
+.export-preview-container {
+    max-height: 52vh;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+    background: #F8FAFC;
+    padding: 8px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.export-preview-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.export-modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.export-modal-actions .btn {
+    padding: 9px 18px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}

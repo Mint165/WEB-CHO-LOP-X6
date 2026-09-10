@@ -238,9 +238,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     });
 
-    document.getElementById('btn-export-img').addEventListener('click', () => {
-        exporterManager.exportToImage();
-    });
+    const triggerExport = () => exporterManager.exportToImage();
+    const btnExportImg = document.getElementById('btn-export-img');
+    if (btnExportImg) btnExportImg.addEventListener('click', triggerExport);
+    const btnMobileExport = document.getElementById('btn-mobile-export-fab');
+    if (btnMobileExport) btnMobileExport.addEventListener('click', triggerExport);
 
     document.getElementById('btn-print').addEventListener('click', () => {
         exporterManager.print();
