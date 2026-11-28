@@ -48,60 +48,89 @@ class ExporterManager {
             const safeName = chartTitle.replace(/[^a-zA-Z0-9\u00C0-\u024F\u1EA0-\u1EF9]/g, '_').substring(0, 50) || 'SoDoLop';
             const filename = `${safeName}.png`;
 
-            // Calculate width and height to ensure all columns are captured without cutoff
-            const fullWidth = Math.max(this.captureArea.scrollWidth, this.captureArea.offsetWidth, 860);
-            const fullHeight = Math.max(this.captureArea.scrollHeight, this.captureArea.offsetHeight, 600);
+            // Chuẩn hóa kích thước xuất ảnh (cả Mobile và Desktop đều dùng chuẩn rộng 1120px)
+            // để đảm bảo hiển thị trọn vẹn toàn bộ 4 dãy, bảng đen và bàn giáo viên sắc nét, không bị xén
+            const exportTargetWidth = 1120;
 
-            // Capture with html2canvas with full dimensions and cloned isolation
+            // Capture with html2canvas with isolated clone and auto-calculated height
             const canvas = await html2canvas(this.captureArea, {
-                scale: isMobile ? 2.0 : 2.5, // 2.0 on mobile to prevent GPU/Canvas memory limit crash
+                scale: isMobile ? 2.0 : 2.5, // 2.0 trên mobile để bảo đảm hiệu năng bộ nhớ GPU
                 backgroundColor: '#ffffff',
                 useCORS: true,
                 logging: false,
                 scrollX: 0,
                 scrollY: 0,
-                x: 0,
-                y: 0,
-                width: fullWidth,
-                height: fullHeight,
-                windowWidth: fullWidth,
-                windowHeight: fullHeight,
-                onclone: (clonedDoc) => {
-                    const clonedTarget = clonedDoc.getElementById('capture-area');
-                    if (clonedTarget) {
-                        clonedTarget.classList.add('is-exporting');
-                        clonedTarget.style.position = 'relative';
-                        clonedTarget.style.overflow = 'visible';
-                        clonedTarget.style.height = 'auto';
-                        clonedTarget.style.minHeight = `${fullHeight}px`;
-                        clonedTarget.style.width = `${fullWidth}px`;
-                        clonedTarget.style.minWidth = `${fullWidth}px`;
-                        clonedTarget.style.margin = '0 auto';
+                windowWidth: 1200, // Đặt viewport ảo 1200px để iframe luôn áp dụng quy chuẩn Desktop
+                windowHeight: 1200,
+                onclone: (clonedDoc, clonedElement) => {
+                    const clonedTarget = clonedElement || clonedDoc.getElementById('capture-area');
+                    if (!clonedTarget) return;
 
-                        // Remove edit/delete/lock action buttons from clone
-                        clonedTarget.querySelectorAll('.btn-remove-seat, .btn-lock-seat').forEach(el => el.remove());
+                    // 1. Ẩn/xóa bỏ toàn bộ các thành phần UI không liên quan khỏi bản clone
+                    const nonExportElements = clonedDoc.querySelectorAll(
+                        '.app-header, .side-nav, .sidebar, .mobile-export-fab, .mobile-sidebar-fab, .sidebar-backdrop, .modal, #page-student-info, #page-fund'
+                    );
+                    nonExportElements.forEach(el => el.remove());
 
-                        // Reset clone body and ancestor containers to full width
-                        clonedDoc.body.style.width = `${fullWidth}px`;
-                        clonedDoc.body.style.minWidth = `${fullWidth}px`;
-                        clonedDoc.body.style.overflow = 'visible';
+                    // 2. Xóa các nút thao tác (xóa, khóa chỗ) trên các ghế ngồi
+                    clonedTarget.querySelectorAll('.btn-remove-seat, .btn-lock-seat, .seat-actions').forEach(el => el.remove());
 
-                        let parent = clonedTarget.parentElement;
-                        while (parent && parent !== clonedDoc.body) {
-                            parent.style.overflow = 'visible';
-                            parent.style.width = `${fullWidth}px`;
-                            parent.style.minWidth = `${fullWidth}px`;
-                            parent.style.height = 'auto';
-                            parent = parent.parentElement;
-                        }
+                    // 3. Reset document & body của iframe clone về kích thước chuẩn và loại bỏ scroll
+                    clonedDoc.documentElement.style.margin = '0';
+                    clonedDoc.documentElement.style.padding = '0';
+                    clonedDoc.documentElement.style.overflow = 'visible';
 
-                        // Ensure front-room is explicitly displayed in clone
-                        const frontRoom = clonedTarget.querySelector('.front-room');
-                        if (frontRoom) {
-                            frontRoom.style.display = 'flex';
-                            frontRoom.style.visibility = 'visible';
-                            frontRoom.style.opacity = '1';
-                        }
+                    clonedDoc.body.style.margin = '0';
+                    clonedDoc.body.style.padding = '0';
+                    clonedDoc.body.style.width = '1200px';
+                    clonedDoc.body.style.minWidth = '1200px';
+                    clonedDoc.body.style.overflow = 'visible';
+                    clonedDoc.body.style.backgroundColor = '#ffffff';
+
+                    // 4. Reset tất cả các thẻ cha của clonedTarget để không làm co/cắt hay dịch chuyển vị trí
+                    let parent = clonedTarget.parentElement;
+                    while (parent && parent !== clonedDoc.body) {
+                        parent.style.margin = '0';
+                        parent.style.padding = '0';
+                        parent.style.border = 'none';
+                        parent.style.overflow = 'visible';
+                        parent.style.width = '100%';
+                        parent.style.height = 'auto';
+                        parent.style.minHeight = '0';
+                        parent.style.maxHeight = 'none';
+                        parent.style.transform = 'none';
+                        parent.scrollTop = 0;
+                        parent.scrollLeft = 0;
+                        parent = parent.parentElement;
+                    }
+
+                    // 5. Cấu hình kiểu dáng chuẩn cho clonedTarget
+                    clonedTarget.classList.add('is-exporting');
+                    clonedTarget.style.position = 'relative';
+                    clonedTarget.style.margin = '0 auto';
+                    clonedTarget.style.padding = '35px 40px 30px 40px';
+                    clonedTarget.style.width = `${exportTargetWidth}px`;
+                    clonedTarget.style.minWidth = `${exportTargetWidth}px`;
+                    clonedTarget.style.maxWidth = `${exportTargetWidth}px`;
+                    clonedTarget.style.height = 'auto';
+                    clonedTarget.style.minHeight = '0';
+                    clonedTarget.style.maxHeight = 'none';
+                    clonedTarget.style.overflow = 'visible';
+                    clonedTarget.style.boxShadow = 'none';
+                    clonedTarget.style.backgroundColor = '#ffffff';
+
+                    // 6. Đảm bảo khu vực front-room (bảng đen và bàn giáo viên) luôn hiển thị đầy đủ
+                    const frontRoom = clonedTarget.querySelector('.front-room');
+                    if (frontRoom) {
+                        frontRoom.style.display = 'flex';
+                        frontRoom.style.visibility = 'visible';
+                        frontRoom.style.opacity = '1';
+                        frontRoom.style.width = '100%';
+                        frontRoom.style.boxSizing = 'border-box';
+                        frontRoom.style.paddingTop = '35px';
+                        frontRoom.style.paddingBottom = '15px';
+                        frontRoom.style.justifyContent = 'space-between';
+                        frontRoom.style.alignItems = 'center';
                     }
                 }
             });

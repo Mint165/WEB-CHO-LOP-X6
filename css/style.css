@@ -458,11 +458,203 @@ body {
     opacity: 1;
 }
 
-/* Hide action controls during image export */
+/* Hide action controls during image export & Enforce standard desktop export dimensions */
 .is-exporting .btn-remove-seat,
-.is-exporting .btn-lock-seat {
+.is-exporting .btn-lock-seat,
+.is-exporting .seat-actions {
     display: none !important;
 }
+
+.seating-wrapper.is-exporting,
+.is-exporting.seating-wrapper {
+    min-width: 1120px !important;
+    width: 1120px !important;
+    max-width: 1120px !important;
+    padding: 35px 40px 30px 40px !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background-color: #ffffff !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    height: auto !important;
+}
+
+.is-exporting .seating-header {
+    text-align: center !important;
+    margin-bottom: 35px !important;
+}
+
+.is-exporting .seating-header h1 {
+    font-size: 1.4rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 6px !important;
+    color: #000000 !important;
+}
+
+.is-exporting .chart-teacher-info {
+    font-size: 1rem !important;
+    font-style: italic !important;
+    color: #111111 !important;
+}
+
+.is-exporting .grid-container {
+    display: flex !important;
+    justify-content: space-between !important;
+    gap: 40px !important;
+    margin-bottom: 45px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.is-exporting .col-group {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 200px !important;
+    min-width: 200px !important;
+}
+
+.is-exporting .desk-row {
+    display: flex !important;
+    border: 1px solid var(--desk-border) !important;
+    border-bottom: none !important;
+    height: 70px !important;
+    box-sizing: border-box !important;
+}
+
+.is-exporting .desk-row:last-child {
+    border-bottom: 1px solid var(--desk-border) !important;
+}
+
+.is-exporting .seat {
+    flex: 1 !important;
+    border-right: 1px solid var(--desk-border) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 4px !important;
+    text-align: center !important;
+    background-color: var(--desk-bg) !important;
+    box-sizing: border-box !important;
+}
+
+.is-exporting .seat:last-child {
+    border-right: none !important;
+}
+
+.is-exporting .student-name-text {
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    color: var(--text-main) !important;
+}
+
+.is-exporting .student-role-text {
+    font-size: 0.75rem !important;
+    color: var(--primary) !important;
+    font-weight: 600 !important;
+}
+
+.is-exporting .front-room {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding-top: 35px !important;
+    padding-bottom: 15px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.is-exporting .front-room-spacer {
+    width: 180px !important;
+    min-width: 180px !important;
+    visibility: hidden !important;
+    flex-shrink: 0 !important;
+}
+
+.is-exporting .blackboard-wrapper {
+    flex: 1 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+.is-exporting .blackboard {
+    border: 1.5px solid var(--desk-border) !important;
+    padding: 14px 75px !important;
+    font-weight: 700 !important;
+    font-size: 1rem !important;
+    text-align: center !important;
+    background: #ffffff !important;
+    letter-spacing: 0.5px !important;
+    white-space: nowrap !important;
+    color: #000000 !important;
+}
+
+.is-exporting .teacher-desk-wrapper {
+    width: 180px !important;
+    min-width: 180px !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+}
+
+.is-exporting .teacher-desk {
+    border: 1.5px solid var(--desk-border) !important;
+    border-radius: 8px !important;
+    padding: 14px 22px !important;
+    font-weight: 700 !important;
+    font-size: 0.95rem !important;
+    white-space: nowrap !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+}
+
+/* Modal export preview styling */
+.export-preview-container {
+    max-height: 55vh;
+    overflow: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    margin: 15px 0;
+    background: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px;
+}
+
+.export-preview-container img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.export-mobile-hint {
+    background-color: var(--primary-light);
+    color: var(--text-main);
+    padding: 10px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+    line-height: 1.4;
+    text-align: left;
+    border: 1px solid var(--border-color);
+}
+
+.export-modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
 
 /* Seating Chart Header (Export & View) */
 .seating-header {
@@ -1486,81 +1678,4 @@ input:checked + .slider:before {
     margin: 0;
     font-size: 13px;
     color: var(--text-muted);
-}
-
-/* ==========================================================================
-   Mobile Export Image FAB & Preview Modal
-   ========================================================================== */
-.mobile-export-fab {
-    display: none;
-    position: fixed;
-    bottom: 146px;
-    right: 20px;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
-    color: white;
-    border: none;
-    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
-    font-size: 22px;
-    z-index: 35;
-    cursor: pointer;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.mobile-export-fab:active {
-    transform: scale(0.92);
-}
-
-@media (max-width: 900px) {
-    .mobile-export-fab {
-        display: flex;
-    }
-}
-
-.export-mobile-hint {
-    background: #EFF6FF;
-    color: #1E40AF;
-    padding: 10px 14px;
-    border-radius: var(--radius-md);
-    font-size: 0.85rem;
-    margin-bottom: 12px;
-    border: 1px solid #BFDBFE;
-    text-align: left;
-    line-height: 1.45;
-}
-
-.export-preview-container {
-    max-height: 52vh;
-    overflow-y: auto;
-    border: 1px solid var(--border-color);
-    border-radius: var(--radius-md);
-    margin-bottom: 16px;
-    background: #F8FAFC;
-    padding: 8px;
-    -webkit-overflow-scrolling: touch;
-}
-
-.export-preview-container img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 4px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-}
-
-.export-modal-actions {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-
-.export-modal-actions .btn {
-    padding: 9px 18px;
-    font-size: 0.9rem;
-    font-weight: 500;
 }
